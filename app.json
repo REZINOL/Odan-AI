@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "Odan AI",
+    "slug": "gemma-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#192544"
+    },
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "com.gemmamobile.app",
+      "buildNumber": "1",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Gemma 4에게 질문할 사진을 촬영하기 위해 카메라 권한이 필요합니다.",
+        "NSPhotoLibraryUsageDescription": "Gemma 4에게 이미지를 첨부하기 위해 사진 보관함 권한이 필요합니다.",
+        "NSMicrophoneUsageDescription": "음성으로 질문하기 위해 마이크 권한이 필요합니다.",
+        "NSSpeechRecognitionUsageDescription": "음성을 텍스트로 변환하기 위해 음성 인식 권한이 필요합니다.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true,
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.gemmamobile.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#192544",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_MEDIA_IMAGES"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-audio",
+      "expo-speech-recognition",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ]
+  }
+}
