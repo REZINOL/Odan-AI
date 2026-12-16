@@ -15,7 +15,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   autoSpeak: false,
   speechLanguage: 'ko-KR',
   sttEndpoint: '',
-  githubRepo: '',
+  githubRepo: 'REZINOL/Odan-AI',
 };
 
 export async function loadSettings(): Promise<AppSettings> {
