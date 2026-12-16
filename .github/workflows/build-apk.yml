@@ -37,8 +37,11 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        run: |
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
 
       - name: Prebuild Android project
         run: npx expo prebuild --platform android --no-install
@@ -52,14 +55,16 @@ jobs:
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > android/app/release.keystore
-            cat <<EOF >> android/gradle.properties
-          MYAPP_UPLOAD_STORE_FILE=release.keystore
-          MYAPP_UPLOAD_KEY_ALIAS=$KEY_ALIAS
-          MYAPP_UPLOAD_STORE_PASSWORD=$STORE_PASS
-          MYAPP_UPLOAD_KEY_PASSWORD=$KEY_PASS
-          EOF
             node -e "
               const fs = require('fs');
+              fs.appendFileSync('android/gradle.properties', [
+                '',
+                'MYAPP_UPLOAD_STORE_FILE=release.keystore',
+                'MYAPP_UPLOAD_KEY_ALIAS=' + process.env.KEY_ALIAS,
+                'MYAPP_UPLOAD_STORE_PASSWORD=' + process.env.STORE_PASS,
+                'MYAPP_UPLOAD_KEY_PASSWORD=' + process.env.KEY_PASS,
+                ''
+              ].join('\n'));
               let g = fs.readFileSync('android/app/build.gradle', 'utf8');
               if (!g.includes('MYAPP_UPLOAD_STORE_FILE')) {
                 g = g.replace(
